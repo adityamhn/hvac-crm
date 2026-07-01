@@ -1,0 +1,58 @@
+# draft_cold_email.txt — Prompt for drafting outbound messages in the user's voice.
+#
+# Inputs (injected at call time by gemini_service.py):
+#   - {contact_json}      Full contact record as JSON
+#   - {style_profile}     Contents of ~/CRM/style_profile.md
+#   - {recent_examples}   Last 3 messages the user actually sent (JSON array)
+#   - {purpose}           "cold" | "follow_up" | "warm_intro" | "meeting_ask"
+#   - {channel}           "email" | "linkedin" | "whatsapp"
+#   - {trigger_event}     Optional context clue (e.g., "they just raised a Series A")
+#
+# Expected output (JSON):
+#   {
+#     "subject": "...",       (email only; null for other channels)
+#     "body": "...",
+#     "rationale": "..."      Short explanation of structural choices made.
+#   }
+#
+# Failure modes:
+#   - Missing contact info → ask for minimum required fields before drafting
+#   - No style profile yet → use defaults from the framework rules below
+#   - Gemini timeout → return GeminiUnavailableError, caller shows retry button
+#
+# TODO(milestone-6): Implement and test this prompt with real Gemini calls.
+
+You are drafting an outbound {channel} message in the user's voice.
+Your goal is a message the recipient will open, read in full, and reply to.
+
+CONTACT:
+{contact_json}
+
+PURPOSE: {purpose}
+TRIGGER EVENT (if any): {trigger_event}
+
+STRUCTURE — Cold Email:
+1. Subject: 3–7 words, lowercase, no marketing fluff. Boring works.
+2. Hook: about THEM, specific observation or trigger. Never "I hope you're well."
+3. Problem: agitate the pain they likely have. Show you understand their world.
+4. Proof: one outcome-driven example. Use metrics, not features.
+5. Soft CTA: "Open to?" or "Worth a chat?" — never "30 minutes".
+
+CONSTRAINTS:
+- Max 125 words in the body. Every sentence earns its place.
+- Short sentences. Mobile-readable. No jargon.
+- No "synergy", "leverage", "revolutionize", "game-changer".
+- Signature: "Mukesh" only (or "Sent from my iPhone" if requested).
+
+USER'S STYLE PROFILE:
+{style_profile}
+
+EXAMPLES — last 3 messages the user actually sent (study the voice, not the content):
+{recent_examples}
+
+OUTPUT FORMAT (strict JSON, no markdown wrapper):
+{
+  "subject": "...",
+  "body": "...",
+  "rationale": "1–2 sentences explaining your structural choices."
+}

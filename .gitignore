@@ -1,0 +1,51 @@
+# -----------------------------------------------------------------------------
+# Founder CRM — do not commit runtime data, secrets, or build artifacts
+# User data lives outside the repo at ~/CRM/ (data.db, config.json, logs, etc.)
+# -----------------------------------------------------------------------------
+
+# Python
+backend/.venv/
+**/__pycache__/
+**/*.py[cod]
+**/*.pyo
+**/.pytest_cache/
+**/*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Environment and secrets — NEVER commit
+config.json
+*.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# SQLite (if ever created inside the repo)
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+*.log
+logs/
+
+# macOS
+.DS_Store
+.AppleDouble
+._*
+
+# Editors / AI tooling
+.vscode/
+.idea/
+*.swp
+*.swo
+.claude/
+.cursor/

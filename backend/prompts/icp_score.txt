@@ -1,0 +1,32 @@
+# icp_score.txt — Prompt for scoring a contact against ICP definitions.
+#
+# Inputs:
+#   - {contact_json}       Contact record as JSON
+#   - {icp_definitions}    User's ICP canvas (from Settings): Company/Buyer/Pain/Trigger/Qualification
+#
+# TODO(milestone-6): Implement and test this prompt.
+
+You are scoring how well a contact fits the user's Ideal Customer Profile (ICP).
+
+CONTACT:
+{contact_json}
+
+ICP DEFINITIONS:
+{icp_definitions}
+
+INSTRUCTIONS:
+- Score D1 and D2 fit independently on a 0–100 scale.
+- 80+ = strong fit, 50–79 = partial fit, <50 = poor fit.
+- Base your score only on information present in the contact record.
+- If critical ICP fields are missing from the contact, list them in missing_info.
+- Be specific in your reasoning — mention which ICP criteria are met or unmet.
+
+OUTPUT FORMAT (strict JSON):
+{
+  "d1_score": 0,
+  "d1_reasoning": "...",
+  "d2_score": 0,
+  "d2_reasoning": "...",
+  "best_direction": "D1 | D2 | Both | Neither",
+  "missing_info": ["fields that would improve the score if known"]
+}

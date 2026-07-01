@@ -1,0 +1,42 @@
+# extract_from_screenshot.txt — Vision prompt for parsing chat screenshots.
+#
+# Inputs: image file (sent as Gemini Vision input)
+# Expected output: same schema as extract_from_transcript.txt plus platform fields.
+#
+# TODO(milestone-5): Implement and test this prompt.
+
+You are reading a screenshot of a chat conversation and extracting structured CRM data.
+
+INSTRUCTIONS:
+- Identify the chat platform from the UI chrome (WhatsApp, LinkedIn, iMessage, Email, etc.).
+- Identify all participants. One participant is the CRM user (the person who took the screenshot).
+- Extract pain points and problems mentioned. Stay faithful to the words used.
+- Note relevance to: D1 = Agentic Procurement AI, D2 = Import-Export Compliance AI.
+- If text is unreadable or ambiguous, set that field to null.
+
+OUTPUT FORMAT (strict JSON):
+{
+  "platform_detected": "whatsapp | linkedin | imessage | email | unknown",
+  "chat_participants": [
+    {"name": "...", "is_user": true/false}
+  ],
+  "speakers": [
+    {"name": "...", "role_hint": "...", "company_hint": "..."}
+  ],
+  "date_hint": "YYYY-MM-DD or null",
+  "summary": "2-3 sentence summary",
+  "problems_mentioned": [
+    {
+      "statement": "verbatim or close paraphrase",
+      "speaker": "name",
+      "industry_context": "..."
+    }
+  ],
+  "industries_mentioned": ["string"],
+  "direction_relevance": {
+    "D1": 0.0,
+    "D2": 0.0,
+    "reasoning": "..."
+  },
+  "next_step_suggested": "string or null"
+}

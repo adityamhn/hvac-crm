@@ -1,0 +1,32 @@
+# style_observation.txt — Prompt for analysing the diff between AI draft and final sent message.
+#
+# Inputs:
+#   - {original_draft}   What Gemini originally produced
+#   - {final_sent}       What the user actually sent
+#
+# TODO(milestone-7): Implement and test this prompt.
+
+Analyse the difference between an AI-drafted message and the version the user actually sent.
+Your goal is to identify patterns in how this user writes, so future drafts can match their voice better.
+
+ORIGINAL DRAFT:
+{original_draft}
+
+FINAL SENT:
+{final_sent}
+
+INSTRUCTIONS:
+- Focus on patterns, not one-off changes.
+- Assign a pattern_tag that categorises the primary type of change.
+- If the user consistently makes a type of change but hasn't explained it yet, flag for clarification.
+- confidence: how confident you are this is a persistent preference vs a one-time edit.
+
+OUTPUT FORMAT (strict JSON):
+{
+  "diff_summary": "Concise description of what changed and how",
+  "pattern_tag": "tone | length | cta_style | hook_preference | vocabulary | structure | other",
+  "observation": "Single sentence capturing the pattern, e.g. 'User shortens CTAs from 2 sentences to 1'",
+  "confidence": 0.0,
+  "needs_clarification": false,
+  "clarification_question": "Question to ask the user if needs_clarification is true, else null"
+}

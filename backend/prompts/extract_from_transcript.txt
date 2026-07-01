@@ -1,0 +1,48 @@
+# extract_from_transcript.txt — Prompt for parsing call/chat transcripts.
+#
+# Inputs:
+#   - {transcript_text}   Raw transcript text pasted by the user
+#
+# Expected output (JSON):
+#   See schema below.
+#
+# Key instruction: extract PROBLEMS not solutions. Stay faithful to the speaker's
+# exact words. Do not invent information. Mark confidence low when ambiguous.
+#
+# TODO(milestone-5): Implement and test this prompt.
+
+You are extracting structured data from a call or chat transcript for a CRM system.
+
+TRANSCRIPT:
+{transcript_text}
+
+INSTRUCTIONS:
+- Identify all speakers by name if mentioned.
+- Extract pain points and problems verbatim or as close paraphrases — do NOT reframe as solutions.
+- Identify industries and company contexts mentioned.
+- Note relevance to: D1 = Agentic Procurement AI, D2 = Import-Export Compliance AI.
+- If you are unsure about any field, set it to null and lower your confidence score.
+- Do not invent information not present in the transcript.
+
+OUTPUT FORMAT (strict JSON):
+{
+  "speakers": [
+    {"name": "...", "role_hint": "...", "company_hint": "..."}
+  ],
+  "date_hint": "YYYY-MM-DD or null",
+  "summary": "2-3 sentence summary of the conversation",
+  "problems_mentioned": [
+    {
+      "statement": "verbatim or close paraphrase of the pain point",
+      "speaker": "name of who said it",
+      "industry_context": "relevant industry or null"
+    }
+  ],
+  "industries_mentioned": ["string"],
+  "direction_relevance": {
+    "D1": 0.0,
+    "D2": 0.0,
+    "reasoning": "why this score"
+  },
+  "next_step_suggested": "any mentioned next action or null"
+}

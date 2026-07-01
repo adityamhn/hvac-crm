@@ -1,0 +1,32 @@
+# stale_deal_nudge.txt — Prompt for suggesting next touches on stale deals.
+#
+# Inputs:
+#   - {contact_json}       Contact record as JSON
+#   - {activity_history}   JSON array of past activities (most recent first)
+#   - {days_since_touch}   Integer: days since last outbound touch
+#
+# TODO(milestone-6): Implement and test this prompt.
+
+A contact in my sales pipeline hasn't been touched in {days_since_touch} days.
+Suggest 3 specific next actions to re-engage them.
+
+CONTACT:
+{contact_json}
+
+ACTIVITY HISTORY (most recent first):
+{activity_history}
+
+INSTRUCTIONS:
+- Vary the channels (don't suggest 3 emails).
+- Each suggestion should reference something specific about this contact.
+- The angle should feel natural, not "just checking in".
+- Keep sample openers under 30 words.
+
+OUTPUT FORMAT (strict JSON — array of 3 items):
+[
+  {
+    "channel": "email | linkedin_message | whatsapp | call | voice_note | loom",
+    "angle": "Brief description of the re-engagement angle",
+    "sample_opener": "First sentence or subject line to use"
+  }
+]
