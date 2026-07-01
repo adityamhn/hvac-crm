@@ -7,11 +7,21 @@ Built for one person: you.
 
 ## Quick Start
 
-1. **Double-click `start-crm.command`** in Finder.
-2. The CRM opens in your browser at `http://localhost:8765`.
-3. First run takes ~2 minutes to set up. Subsequent launches take ~3 seconds.
+### New machine / fresh clone
 
-That's it. No terminal needed after setup.
+1. **Double-click `setup.command`** — installs deps, builds frontend, copies bundled DB.
+2. **Double-click `start-crm.command`** — starts the server and opens the browser.
+
+### Daily use
+
+1. **Double-click `start-crm.command`**
+2. CRM opens at `http://localhost:8765`
+
+First setup takes ~2 minutes. Subsequent launches take ~3 seconds.
+
+### Bundled database
+
+The repo includes `data/seed.db` (**~208 KB**) — a snapshot with contacts, activities, and pipeline stages. Setup copies it to `~/CRM/data.db` only if you don't already have one. Your live data stays in `~/CRM/` and is never overwritten on upgrade.
 
 ---
 
@@ -38,13 +48,29 @@ node --version     # Should be 18+
 
 ---
 
+## Setup (terminal)
+
+```bash
+./scripts/setup.sh
+```
+
+Or from scratch on a new Mac:
+
+```bash
+git clone <repo-url> founder-crm && cd founder-crm
+chmod +x setup.command start-crm.command stop-crm.command scripts/setup.sh
+./scripts/setup.sh
+```
+
+---
+
 ## Your Data
 
 All data lives in `~/CRM/`:
 
 ```
 ~/CRM/
-├── data.db          # All your contacts, activities, notes
+├── data.db          # All your contacts, activities, notes (~208 KB in seed snapshot)
 ├── config.json      # Your Gemini API key + preferences
 ├── style_profile.md # Your writing style (auto-learned)
 ├── uploads/         # Pasted screenshots

@@ -28,10 +28,13 @@ config.json
 *.key
 *.pem
 
-# SQLite (if ever created inside the repo)
+# SQLite — ignore everywhere except the bundled seed snapshot
 *.db
+*.db-wal
+*.db-shm
 *.sqlite
 *.sqlite3
+!data/seed.db
 
 # Logs
 *.log

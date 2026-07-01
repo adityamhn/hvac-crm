@@ -21,9 +21,14 @@ echo "============================================"
 echo " Founder CRM"
 echo "============================================"
 
-# --- 1. Ensure ~/CRM data directories exist ---
+# --- 1. Ensure ~/CRM data directories exist + seed DB on first run ---
 mkdir -p ~/CRM/uploads ~/CRM/exports ~/CRM/logs
-echo "[1/5] Data directory: ~/CRM/ ✓"
+if [ ! -f ~/CRM/data.db ] && [ -f "$SCRIPT_DIR/data/seed.db" ]; then
+  cp "$SCRIPT_DIR/data/seed.db" ~/CRM/data.db
+  echo "[1/5] Installed seed database → ~/CRM/data.db ✓"
+else
+  echo "[1/5] Data directory: ~/CRM/ ✓"
+fi
 
 # --- 2. Python virtual environment ---
 if [ ! -d "backend/.venv" ]; then
