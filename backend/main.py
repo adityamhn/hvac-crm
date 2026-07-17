@@ -25,6 +25,12 @@ import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
 
+# Vercel's Python runtime imports this file via importlib from an absolute
+# path (not `uvicorn --app-dir backend` like locally), so backend/ is never
+# added to sys.path automatically. Without this, every bare `import database`,
+# `import routers.contacts`, etc. below raises ModuleNotFoundError on Vercel.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
