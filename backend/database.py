@@ -16,6 +16,8 @@ What this calls:
     - pathlib (to build the ~/CRM/data.db path portably)
 """
 
+import os
+import shutil
 from pathlib import Path
 from typing import Generator
 
@@ -26,13 +28,30 @@ from sqlalchemy.orm import declarative_base, sessionmaker, Session
 # Paths
 # ---------------------------------------------------------------------------
 
-# User data lives in ~/CRM/ — never inside the app folder.
-# This ensures the user can back up their data by copying one folder,
-# and that app updates never touch their data.
-CRM_DATA_DIR = Path.home() / "CRM"
+def _crm_data_dir() -> Path:
+    """Local: ~/CRM/. Vercel: /tmp/crm (ephemeral — see README)."""
+    if os.environ.get("VERCEL"):
+        return Path("/tmp/crm")
+    return Path.home() / "CRM"
+
+
+# User data lives outside the app folder locally so updates never touch it.
+CRM_DATA_DIR = _crm_data_dir()
 CRM_DATA_DIR.mkdir(parents=True, exist_ok=True)
 
 DB_PATH = CRM_DATA_DIR / "data.db"
+
+
+def _bootstrap_vercel_db() -> None:
+    """On Vercel, copy bundled seed.db on first boot (filesystem is ephemeral)."""
+    if not os.environ.get("VERCEL") or DB_PATH.exists():
+        return
+    seed = Path(__file__).resolve().parent.parent / "data" / "seed.db"
+    if seed.is_file():
+        shutil.copy2(seed, DB_PATH)
+
+
+_bootstrap_vercel_db()
 
 # SQLite connection URL — absolute path so alembic and the app agree on location.
 DATABASE_URL = f"sqlite:///{DB_PATH}"

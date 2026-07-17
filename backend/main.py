@@ -20,6 +20,7 @@ What this calls:
 """
 
 import logging
+import os
 import sys
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -33,16 +34,16 @@ from fastapi.staticfiles import StaticFiles
 # Logging setup — logs to stdout and to ~/CRM/logs/server.log
 # ---------------------------------------------------------------------------
 
-LOG_DIR = Path.home() / "CRM" / "logs"
-LOG_DIR.mkdir(parents=True, exist_ok=True)
+_log_handlers: list[logging.Handler] = [logging.StreamHandler(sys.stdout)]
+if not os.environ.get("VERCEL"):
+    LOG_DIR = Path.home() / "CRM" / "logs"
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    _log_handlers.append(logging.FileHandler(LOG_DIR / "server.log"))
 
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
-    handlers=[
-        logging.StreamHandler(sys.stdout),
-        logging.FileHandler(LOG_DIR / "server.log"),
-    ],
+    handlers=_log_handlers,
 )
 logger = logging.getLogger(__name__)
 
