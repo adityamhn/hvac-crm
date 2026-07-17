@@ -52,3 +52,5 @@ logs/
 *.swo
 .claude/
 .cursor/
+.vercel
+.env*

@@ -30,13 +30,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
+from database import CRM_DATA_DIR  # noqa: E402 — Vercel-aware data dir (~/CRM locally, /tmp/crm on Vercel)
+
 # ---------------------------------------------------------------------------
-# Logging setup — logs to stdout and to ~/CRM/logs/server.log
+# Logging setup — logs to stdout, and to a file when not on Vercel's read-only fs
 # ---------------------------------------------------------------------------
 
 _log_handlers: list[logging.Handler] = [logging.StreamHandler(sys.stdout)]
 if not os.environ.get("VERCEL"):
-    LOG_DIR = Path.home() / "CRM" / "logs"
+    LOG_DIR = CRM_DATA_DIR / "logs"
     LOG_DIR.mkdir(parents=True, exist_ok=True)
     _log_handlers.append(logging.FileHandler(LOG_DIR / "server.log"))
 
@@ -88,8 +90,9 @@ async def lifespan(app: FastAPI):
     logger.info("Founder CRM starting up...")
 
     # Ensure data directories exist (launcher also does this, but belt-and-suspenders).
+    # Uses CRM_DATA_DIR (Vercel-aware) — Path.home()/"CRM" is read-only on Vercel.
     for subdir in ["uploads", "exports", "logs"]:
-        (Path.home() / "CRM" / subdir).mkdir(parents=True, exist_ok=True)
+        (CRM_DATA_DIR / subdir).mkdir(parents=True, exist_ok=True)
 
     # Seed initial data (idempotent — safe to run every startup).
     try:

@@ -22,13 +22,14 @@ TODO(milestone-5): Implement extract_from_transcript, extract_from_screenshot me
 
 import json
 import logging
-from pathlib import Path
 from typing import Any, Dict, Optional
+
+from database import CRM_DATA_DIR
 
 logger = logging.getLogger(__name__)
 
 # Path to user config — never committed to git.
-CONFIG_PATH = Path.home() / "CRM" / "config.json"
+CONFIG_PATH = CRM_DATA_DIR / "config.json"
 
 
 class GeminiUnavailableError(Exception):

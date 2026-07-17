@@ -29,13 +29,13 @@ from fastapi import APIRouter, Depends, status
 from fastapi.responses import StreamingResponse
 from sqlalchemy.orm import Session
 
-from database import get_db
+from database import CRM_DATA_DIR, get_db
 from models.contact import Contact
 from schemas.template import ImportContactsPayload, ImportResult
 
 router = APIRouter(tags=["import_export"])
 
-EXPORTS_DIR = Path.home() / "CRM" / "exports"
+EXPORTS_DIR = CRM_DATA_DIR / "exports"
 
 # Apollo CSV column → CRM field mapping defaults.
 # Users can override the mapping in the import UI.
